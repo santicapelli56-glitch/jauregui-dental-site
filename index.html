@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Jauregui Dental Care | Odontología General y Estética en Miami, FL</title>
+<meta name="description" content="Dr. Jauregui Dental Care - Odontología general, estética y de emergencia en Miami, FL. Atención en español e inglés. Aceptamos PPO, Medicare y financiamiento.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230f6e64' d='M12 2c-2.1 0-4 1.3-4.6 3.2-.6 1.8-.5 3.4.4 6.4.6 1.9 1.2 4.3 1.7 5.3.4.9 1.5.9 1.9 0 .4-1 .9-2.7 1.1-3.6.2.9.7 2.6 1.1 3.6.4.9 1.5.9 1.9 0 .5-1 1.1-3.4 1.7-5.3.9-3 1-4.6.4-6.4C20 3.3 18.1 2 16 2c-1.2 0-2.1.4-2.9 1-.4.3-.8.3-1.2 0-.8-.6-1.7-1-2.9-1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-900:#0b3f3b;
+    --teal-800:#0d5450;
+    --teal-700:#0f6e64;
+    --teal-600:#158c7d;
+    --teal-100:#e3f2ef;
+    --green-600:#5a9c3a;
+    --green-700:#4a8330;
+    --green-100:#eef6e6;
+    --cream:#f8faf8;
+    --ink:#16302c;
+    --ink-soft:#4b625d;
+    --white:#ffffff;
+    --border:#e2e9e6;
+    --shadow:0 10px 30px rgba(11,63,59,.08);
+    --shadow-lg:0 20px 50px rgba(11,63,59,.14);
+    --radius:16px;
+    --radius-sm:10px;
+    --wa-green:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:var(--teal-900);line-height:1.2;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+  input,select{font-family:inherit;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;}
+  @media(max-width:768px){ section{padding:56px 0;} }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--teal-700);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--green-600);display:inline-block;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft);font-size:1.05rem;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 26px;border-radius:100px;font-weight:700;font-size:.98rem;
+    border:2px solid transparent;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--teal-700);color:#fff;box-shadow:0 8px 20px rgba(15,110,100,.28);}
+  .btn-primary:hover{background:var(--teal-800);}
+  .btn-outline{background:#fff;color:var(--teal-800);border-color:var(--border);}
+  .btn-outline:hover{border-color:var(--teal-700);}
+  .btn-whatsapp{background:var(--wa-green);color:#fff;}
+  .btn-whatsapp:hover{background:#1ebc5a;}
+  .btn-block{width:100%;}
+  .btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible{
+    outline:3px solid var(--teal-600); outline-offset:2px;
+  }
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:100;background:#fff;
+    box-shadow:0 1px 0 rgba(11,63,59,.06);
+    transition:padding .25s ease, box-shadow .25s ease;
+  }
+  header.scrolled{box-shadow:0 8px 24px rgba(11,63,59,.1);}
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;transition:padding .25s ease;}
+  header.scrolled .nav-wrap{padding:11px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;color:var(--teal-900);font-size:1.05rem;}
+  .logo svg{flex-shrink:0;}
+  .logo .sub{display:block;font-family:'Inter';font-weight:500;font-size:.68rem;color:var(--green-700);letter-spacing:.03em;}
+  nav.main-nav{display:flex;align-items:center;gap:28px;}
+  nav.main-nav a{font-weight:600;font-size:.94rem;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent;}
+  nav.main-nav a:hover{color:var(--teal-700);border-color:var(--green-600);}
+  .header-actions{display:flex;align-items:center;gap:14px;}
+  .lang-toggle{
+    border:1.5px solid var(--border);background:#fff;color:var(--teal-800);
+    border-radius:100px;padding:8px 14px;font-weight:700;font-size:.82rem;
+  }
+  .lang-toggle:hover{border-color:var(--teal-700);}
+  .call-chip{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--teal-800);font-size:.92rem;}
+  .call-chip svg{color:var(--green-600);}
+  .hamburger{display:none;background:none;border:none;padding:6px;}
+  .hamburger span{display:block;width:24px;height:2.5px;background:var(--teal-900);margin:5px 0;border-radius:2px;transition:.25s;}
+  .mobile-only{display:none;}
+
+  @media(max-width:920px){
+    nav.main-nav{position:fixed;top:0;right:-100%;width:78%;max-width:320px;height:100vh;background:#fff;
+      flex-direction:column;align-items:flex-start;padding:100px 32px 32px;gap:22px;transition:right .3s ease;box-shadow:-10px 0 30px rgba(0,0,0,.12);}
+    nav.main-nav.open{right:0;}
+    nav.main-nav a{font-size:1.05rem;}
+    nav.main-nav .mobile-only{display:inline-flex;}
+    .header-actions .desktop-only{display:none;}
+    .hamburger{display:block;}
+    .header-actions .btn.btn-primary{padding:11px 16px;font-size:.86rem;}
+  }
+  @media(max-width:360px){
+    .header-actions .btn.btn-primary{padding:9px 12px;font-size:.78rem;}
+  }
+  .nav-overlay{display:none;position:fixed;inset:0;background:rgba(11,30,28,.4);z-index:90;}
+  .nav-overlay.open{display:block;}
+
+  /* HERO */
+  .hero{padding:64px 0 80px;overflow:hidden;}
+  .hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  @media(max-width:920px){ .hero .container{grid-template-columns:1fr;gap:36px;} .hero{padding:40px 0 56px;} }
+  .hero h1{font-size:clamp(2rem,4.4vw,3.1rem);margin-bottom:18px;}
+  .hero h1 .accent{color:var(--green-700);}
+  .hero p.lead{font-size:1.13rem;color:var(--ink-soft);margin-bottom:28px;max-width:520px;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px;}
+  .hero-trust{display:flex;align-items:center;gap:12px;color:var(--ink-soft);font-size:.92rem;font-weight:600;}
+  .stars{color:#f5a623;display:flex;gap:2px;}
+  .hero-media{position:relative;}
+  .hero-media .frame{border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3.1;}
+  .hero-media .frame img{width:100%;height:100%;object-fit:cover;}
+  .floating-badge{
+    position:absolute;bottom:-22px;left:-18px;background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);
+    padding:14px 18px;display:flex;align-items:center;gap:12px;max-width:230px;
+  }
+  @media(max-width:920px){ .floating-badge{left:14px;bottom:-18px;} }
+  .floating-badge .num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:1.4rem;color:var(--teal-800);}
+  .floating-badge .txt{font-size:.76rem;color:var(--ink-soft);font-weight:600;line-height:1.3;}
+
+  /* OFFER BANNER */
+  .offer-bar{background:var(--green-700);color:#fff;text-align:center;padding:12px 20px;font-weight:700;font-size:.92rem;}
+  .offer-bar .container{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .offer-bar svg{flex-shrink:0;}
+
+  /* TRUST BAR */
+  .trust-bar{background:var(--teal-900);padding:28px 0;}
+  .trust-bar .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px;}
+  .trust-item{display:flex;align-items:center;gap:12px;color:#fff;flex:1 1 200px;}
+  .trust-item .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--green-600);}
+  .trust-item strong{display:block;font-size:.95rem;}
+  .trust-item span{display:block;font-size:.78rem;color:#b8d3cf;}
+
+  .insurance-strip{background:var(--teal-100);padding:22px 0;}
+  .insurance-strip .container{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;}
+  .insurance-strip .label{font-weight:700;color:var(--teal-800);font-size:.88rem;margin-right:8px;}
+  .chip{background:#fff;border:1px solid var(--border);color:var(--teal-800);font-weight:600;font-size:.82rem;padding:7px 14px;border-radius:100px;}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:920px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:600px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent;}
+  .service-card .icon{width:52px;height:52px;border-radius:14px;background:var(--teal-100);color:var(--teal-700);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .service-card h3{font-size:1.08rem;margin-bottom:8px;}
+  .service-card p{color:var(--ink-soft);font-size:.92rem;}
+
+  /* WHY US */
+  .why-us{background:var(--teal-900);color:#fff;}
+  .why-us .section-head h2, .why-us .eyebrow{color:#fff;}
+  .why-us .eyebrow::before{background:var(--green-600);}
+  .why-us .section-head p{color:#c8ddda;}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media(max-width:920px){ .why-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:600px){ .why-grid{grid-template-columns:1fr;} }
+  .why-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:26px 22px;}
+  .why-card .icon{width:46px;height:46px;border-radius:12px;background:rgba(90,156,58,.25);color:var(--green-600);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .why-card h3{color:#fff;font-size:1.02rem;margin-bottom:8px;}
+  .why-card p{color:#c8ddda;font-size:.9rem;}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media(max-width:920px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+  .gallery-item{position:relative;border-radius:var(--radius-sm);overflow:hidden;aspect-ratio:1/1;box-shadow:var(--shadow);}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+  .gallery-item:hover img{transform:scale(1.06);}
+  .gallery-item .cap{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(0deg,rgba(11,63,59,.85),transparent);color:#fff;font-size:.82rem;font-weight:600;}
+
+  /* DOCTOR */
+  .doctor-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;}
+  @media(max-width:860px){ .doctor-wrap{grid-template-columns:1fr;gap:32px;} }
+  .doctor-photos{position:relative;display:flex;justify-content:center;}
+  .doctor-photo-main{width:230px;height:230px;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:var(--shadow-lg);}
+  .doctor-photo-main img{width:100%;height:100%;object-fit:cover;}
+  .doctor-photo-sub{
+    position:absolute;bottom:-10px;right:calc(50% - 175px);width:150px;height:110px;border-radius:14px;overflow:hidden;
+    border:4px solid #fff;box-shadow:var(--shadow-lg);
+  }
+  .doctor-photo-sub img{width:100%;height:100%;object-fit:cover;}
+  @media(max-width:860px){ .doctor-photo-sub{right:calc(50% - 175px);} }
+  .doctor-info h3{font-size:1.6rem;margin-bottom:4px;}
+  .doctor-info .role{color:var(--green-700);font-weight:700;font-size:.94rem;margin-bottom:16px;display:block;}
+  .doctor-info p{color:var(--ink-soft);margin-bottom:14px;}
+  .doctor-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+
+  /* REVIEWS */
+  .reviews-box{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px;
+  }
+  .reviews-score{display:flex;align-items:center;gap:20px;}
+  .reviews-score .num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:3rem;color:var(--teal-900);}
+  .reviews-score .meta p{margin:0;color:var(--ink-soft);font-size:.9rem;}
+  .google-g{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink-soft);font-size:.85rem;margin-top:4px;}
+
+  /* APPOINTMENT FORM */
+  .appt-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);}
+  @media(max-width:860px){ .appt-wrap{grid-template-columns:1fr;} }
+  .appt-side{background:var(--teal-800);color:#fff;padding:48px 40px;}
+  .appt-side h2{color:#fff;font-size:1.7rem;margin-bottom:16px;}
+  .appt-side p{color:#cfe4e0;margin-bottom:26px;}
+  .appt-side .contact-line{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-weight:600;}
+  .appt-side .contact-line svg{color:var(--green-600);flex-shrink:0;}
+  .appt-form{padding:48px 40px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-weight:700;font-size:.86rem;margin-bottom:7px;color:var(--teal-900);}
+  .field input, .field select{
+    width:100%;padding:13px 14px;border:1.6px solid var(--border);border-radius:var(--radius-sm);font-size:.96rem;color:var(--ink);
+    background:#fcfdfc;transition:border-color .15s ease;
+  }
+  .field input:focus, .field select:focus{border-color:var(--teal-700);outline:none;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:480px){ .field-row{grid-template-columns:1fr;} }
+  .form-success{display:none;text-align:center;padding:30px 10px;}
+  .form-success.show{display:block;}
+  .form-success .check{width:64px;height:64px;border-radius:50%;background:var(--green-100);color:var(--green-700);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+  .form-success h3{margin-bottom:10px;}
+  .form-success p{color:var(--ink-soft);}
+  .form-error{color:#c0392b;font-size:.84rem;margin-top:-8px;margin-bottom:14px;display:none;}
+  .form-error.show{display:block;}
+
+  /* MAP */
+  .map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch;}
+  @media(max-width:860px){ .map-wrap{grid-template-columns:1fr;} }
+  .map-frame{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:340px;border:0;}
+  .map-info{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column;justify-content:center;}
+  .map-info .row{display:flex;gap:14px;margin-bottom:20px;}
+  .map-info .row svg{color:var(--teal-700);flex-shrink:0;margin-top:2px;}
+  .map-info h4{font-size:.95rem;margin-bottom:4px;}
+  .map-info p{color:var(--ink-soft);font-size:.92rem;}
+  .map-info .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
+
+  /* FINAL CTA */
+  .final-cta{background:linear-gradient(135deg,var(--teal-800),var(--teal-900));color:#fff;text-align:center;padding:96px 0;position:relative;overflow:hidden;}
+  .final-cta::before{content:"";position:absolute;width:520px;height:520px;background:radial-gradient(circle,rgba(90,156,58,.25),transparent 70%);top:-200px;right:-160px;}
+  .final-cta h2{color:#fff;font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:16px;position:relative;}
+  .final-cta p{color:#cfe4e0;font-size:1.1rem;margin-bottom:34px;position:relative;}
+  .final-cta .hero-cta{justify-content:center;position:relative;}
+  .final-cta .btn-outline{background:transparent;border-color:rgba(255,255,255,.5);color:#fff;}
+  .final-cta .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+
+  /* FOOTER */
+  footer{background:var(--teal-900);color:#b8d3cf;padding:64px 0 24px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+  @media(max-width:768px){ .footer-grid{grid-template-columns:1fr;gap:32px;} }
+  .footer-logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:1.1rem;margin-bottom:14px;}
+  footer h4{color:#fff;font-size:.9rem;margin-bottom:16px;letter-spacing:.03em;text-transform:uppercase;}
+  footer p, footer a{font-size:.9rem;color:#b8d3cf;}
+  footer .row{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start;}
+  footer .row svg{flex-shrink:0;margin-top:2px;color:var(--green-600);}
+  footer a:hover{color:#fff;}
+  .social-row{display:flex;gap:12px;margin-top:14px;}
+  .social-row a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;}
+  .social-row a:hover{background:var(--green-600);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;text-align:center;font-size:.82rem;color:#89a8a3;}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <div class="nav-wrap">
+    <a href="#inicio" class="logo">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path fill="#0f6e64" d="M12 2c-2.1 0-4 1.3-4.6 3.2-.6 1.8-.5 3.4.4 6.4.6 1.9 1.2 4.3 1.7 5.3.4.9 1.5.9 1.9 0 .4-1 .9-2.7 1.1-3.6.2.9.7 2.6 1.1 3.6.4.9 1.5.9 1.9 0 .5-1 1.1-3.4 1.7-5.3.9-3 1-4.6.4-6.4C20 3.3 18.1 2 16 2c-1.2 0-2.1.4-2.9 1-.4.3-.8.3-1.2 0-.8-.6-1.7-1-2.9-1z"/></svg>
+      <span>Dr. Jauregui<span class="sub">DENTAL CARE</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#servicios" data-i18n="nav.servicios">Servicios</a>
+      <a href="#nosotros" data-i18n="nav.nosotros">Por qué elegirnos</a>
+      <a href="#instalaciones" data-i18n="nav.instalaciones">Instalaciones</a>
+      <a href="#doctor" data-i18n="nav.doctor">El Doctor</a>
+      <a href="#ubicacion" data-i18n="nav.ubicacion">Ubicación</a>
+      <a href="tel:+13052691781" class="mobile-only">+1 (305) 269-1781</a>
+      <button class="lang-toggle mobile-only" aria-label="Cambiar idioma / Change language">EN</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-toggle desktop-only" aria-label="Cambiar idioma / Change language">EN</button>
+      <a href="tel:+13052691781" class="call-chip desktop-only">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="txt">305-269-1781</span>
+      </a>
+      <a href="#turnos" class="btn btn-primary" data-i18n="nav.agendar">Agendar Cita</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-copy reveal">
+      <div class="eyebrow" data-i18n="hero.eyebrow">Odontología en Westchester, Miami</div>
+      <h1 data-i18n="hero.title">Tu sonrisa merece un consultorio <span class="accent">de confianza</span></h1>
+      <p class="lead" data-i18n="hero.subtitle">Atención dental general, estética y de emergencia para toda la familia — en español e inglés — con el Dr. Guillermo Jauregui.</p>
+      <div class="hero-cta">
+        <a href="#turnos" class="btn btn-primary" data-i18n="hero.cta1">Agendar mi cita</a>
+        <a href="tel:+13052691781" class="btn btn-outline" data-i18n="hero.cta2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Llamar ahora
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span data-i18n="hero.trust">4.9 en Google · +97 reseñas de pacientes</span>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <div class="frame">
+        <!-- Foto real de la sala de espera del consultorio -->
+        <img src="images/waiting-room.jpg" alt="Sala de espera de Dr. Jauregui Dental Care en Miami" width="800" height="620">
+      </div>
+      <div class="floating-badge">
+        <span class="num">4.9★</span>
+        <span class="txt" data-i18n="hero.badge">Calificación en Google, 97 reseñas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFER BAR ============ -->
+<!-- Verificar con el consultorio si esta oferta (tomada del folleto físico) sigue vigente antes de publicar -->
+<div class="offer-bar">
+  <div class="container">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2 15 8l6 1-4.5 4.5L17.5 20 12 17l-5.5 3 1-6.5L3 9l6-1 3-6z"/></svg>
+    <span data-i18n="offer.text">Paciente nuevo: examen + rayos X + limpieza regular por $110</span>
+  </div>
+</div>
+
+<!-- ============ TRUST BAR ============ -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-item reveal">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73-1.64 7.03z"/></svg></span>
+      <div><strong>4.9 · 97</strong><span data-i18n="trust.reviews">Reseñas en Google</span></div>
+    </div>
+    <div class="trust-item reveal">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14M5 8a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M9 12h6"/></svg></span>
+      <div><strong data-i18n="trust.langTitle">Español &amp; English</strong><span data-i18n="trust.langSub">Atención bilingüe</span></div>
+    </div>
+    <div class="trust-item reveal">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <div><strong data-i18n="trust.locTitle">Miami, FL</strong><span data-i18n="trust.locSub">SW 8th St, Westchester</span></div>
+    </div>
+    <div class="trust-item reveal">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+      <div><strong data-i18n="trust.insTitle">PPO &amp; Medicare</strong><span data-i18n="trust.insSub">Financiamiento disponible</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="insurance-strip">
+  <div class="container">
+    <span class="label" data-i18n="insurance.label">Seguros aceptados:</span>
+    <span class="chip">Aetna</span>
+    <span class="chip">Humana</span>
+    <span class="chip">Devoted</span>
+    <span class="chip">Simply</span>
+    <span class="chip">Preferred</span>
+    <span class="chip">Solis</span>
+    <span class="chip">Care Plus</span>
+    <span class="chip">Medicare</span>
+    <span class="chip">CareCredit</span>
+  </div>
+</div>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="services.eyebrow">Servicios</div>
+      <h2 data-i18n="services.title">Todo lo que tu sonrisa necesita, en un solo lugar</h2>
+      <p data-i18n="services.subtitle">Odontología general, estética y restaurativa para cada etapa de tu tratamiento.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-2 0-3.6 1.2-4.1 2.9-.5 1.6-.4 3 .4 5.6.5 1.7 1.1 3.9 1.5 4.8.4.8 1.3.8 1.7 0 .3-.7.8-2.3 1-3.1.2.8.7 2.4 1 3.1.4.8 1.3.8 1.7 0 .4-.9 1-3.1 1.5-4.8.8-2.6.9-4 .4-5.6C16.6 4.2 15 3 13 3c-.9 0-1.6.3-2.2.8-.3.2-.6.2-.9 0C9.3 3.3 8.6 3 12 3z"/></svg></div>
+        <h3 data-i18n="services.s1.title">Odontología General y Estética</h3>
+        <p data-i18n="services.s1.desc">Revisiones, resinas y tratamientos para una sonrisa sana y pareja.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3zM19 12l.8 2.2L22 15l-2.2.8L19 18l-.8-2.2L16 15l2.2-.8L19 12zM6 14l.6 1.6L8 16l-1.4.6L6 18l-.6-1.4L4 16l1.4-.4L6 14z"/></svg></div>
+        <h3 data-i18n="services.s2.title">Limpiezas Dentales</h3>
+        <p data-i18n="services.s2.desc">Limpiezas profesionales para prevenir caries y enfermedad de encías.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></div>
+        <h3 data-i18n="services.s3.title">Blanqueamiento Dental</h3>
+        <p data-i18n="services.s3.desc">Recuperá el brillo de tu sonrisa con tratamientos seguros y efectivos.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10l-1 12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2L7 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+        <h3 data-i18n="services.s4.title">Extracciones</h3>
+        <p data-i18n="services.s4.desc">Procedimientos de extracción realizados con cuidado y sin dolor.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 0 5 2 5 5 0 2-1 3.5-2 5-1 1.5-1.5 3-1.5 5.5a1.5 1.5 0 0 1-3 0c0-2.5-.5-4-1.5-5.5-1-1.5-2-3-2-5 0-3 2-5 5-5z"/></svg></div>
+        <h3 data-i18n="services.s5.title">Endodoncia (Conductos)</h3>
+        <p data-i18n="services.s5.desc">Tratamiento de conducto para salvar dientes dañados o infectados.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v13M9 12h6M9 16h6M9 20h6"/></svg></div>
+        <h3 data-i18n="services.s6.title">Implantes Dentales</h3>
+        <p data-i18n="services.s6.desc">Reemplazá piezas perdidas con resultados naturales y duraderos.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 8 3-4 3 3 3-4 3 4 3-3 3 4-1.5 9h-15L3 8z"/></svg></div>
+        <h3 data-i18n="services.s7.title">Coronas y Puentes</h3>
+        <p data-i18n="services.s7.desc">Restauraciones que devuelven forma, función y estética a tu sonrisa.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10c0-3 3.6-5 8-5s8 2 8 5-2 4-2 6-1 3-2 3-1-2-1-3-1-2-3-2-2 1-3 2-1 3-2 3-2-1-2-3-2-3-2-6z"/></svg></div>
+        <h3 data-i18n="services.s8.title">Dentaduras</h3>
+        <p data-i18n="services.s8.desc">Dentaduras completas y parciales hechas a la medida de tu boca.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg></div>
+        <h3 data-i18n="services.s9.title">Emergencias Dentales</h3>
+        <p data-i18n="services.s9.desc">Dolor o urgencia dental — te damos prioridad para atenderte rápido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ ELEGIRNOS ============ -->
+<section class="why-us" id="nosotros">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">¿Por qué elegirnos?</div>
+      <h2 data-i18n="why.title">Cuidado dental pensado para tu tranquilidad</h2>
+      <p data-i18n="why.subtitle">Estas son las razones por las que nuestros pacientes vuelven y nos recomiendan.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h8M8 14h5M21 12a9 9 0 1 1-4.1-7.6L21 3l-1 4.9A9 9 0 0 1 21 12z"/></svg></div>
+        <h3 data-i18n="why.w1.title">Atención en tu idioma</h3>
+        <p data-i18n="why.w1.desc">Hablamos español e inglés, para que entiendas cada paso de tu tratamiento.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20M6 15h4"/></svg></div>
+        <h3 data-i18n="why.w2.title">Seguros y financiamiento</h3>
+        <p data-i18n="why.w2.desc">Aceptamos PPO, Medicare y planes como Aetna, Humana y más, además de CareCredit.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3 data-i18n="why.w3.title">Tecnología digital</h3>
+        <p data-i18n="why.w3.desc">Rayos X digitales y equipo moderno para diagnósticos más precisos.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3 data-i18n="why.w4.title">Emergencias dentales</h3>
+        <p data-i18n="why.w4.desc">¿Dolor que no puede esperar? Te damos prioridad para atenderte lo antes posible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALACIONES (galería con fotos reales) ============ -->
+<section id="instalaciones">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="gallery.eyebrow">Nuestro consultorio</div>
+      <h2 data-i18n="gallery.title">Un espacio moderno, limpio y pensado para vos</h2>
+      <p data-i18n="gallery.subtitle">Así es Dr. Jauregui Dental Care por dentro — fácil de encontrar sobre SW 8th St.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <!-- Foto real de la fachada del consultorio -->
+        <img src="images/facade.jpg" alt="Fachada de Dr. Jauregui Dental Care sobre SW 8th St, Miami" loading="lazy">
+        <div class="cap" data-i18n="gallery.g1">Fachada del consultorio</div>
+      </div>
+      <div class="gallery-item reveal">
+        <!-- Foto real de la sala de espera -->
+        <img src="images/waiting-room.jpg" alt="Sala de espera del consultorio" loading="lazy">
+        <div class="cap" data-i18n="gallery.g2">Sala de espera</div>
+      </div>
+      <div class="gallery-item reveal">
+        <!-- Foto real de un consultorio equipado -->
+        <img src="images/treatment-room-1.jpg" alt="Sala de tratamiento equipada" loading="lazy">
+        <div class="cap" data-i18n="gallery.g3">Sala de tratamiento</div>
+      </div>
+      <div class="gallery-item reveal">
+        <!-- Foto real de un segundo consultorio equipado -->
+        <img src="images/treatment-room-2.jpg" alt="Segunda sala de tratamiento equipada" loading="lazy">
+        <div class="cap" data-i18n="gallery.g4">Sala de tratamiento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE EL DOCTOR ============ -->
+<section id="doctor" style="background:var(--teal-100);">
+  <div class="container doctor-wrap">
+    <div class="doctor-photos reveal">
+      <div class="doctor-photo-main">
+        <!-- Foto real del Dr. Guillermo Jauregui -->
+        <img src="images/dr-jauregui.jpg" alt="Dr. Guillermo Jauregui" width="230" height="230">
+      </div>
+      <div class="doctor-photo-sub">
+        <!-- Foto real del doctor junto al equipo de rayos X digital -->
+        <img src="images/dr-jauregui-action.jpg" alt="Dr. Jauregui junto al equipo de rayos X digital del consultorio">
+      </div>
+    </div>
+    <div class="doctor-info reveal">
+      <div class="eyebrow" data-i18n="doctor.eyebrow">Sobre el doctor</div>
+      <h3>Dr. Guillermo Jauregui</h3>
+      <span class="role" data-i18n="doctor.role">Cirujano Dentista</span>
+      <p data-i18n="doctor.bio1">El Dr. Jauregui atiende a la comunidad de Miami con odontología general, estética y restaurativa, combinando un trato cercano —en español e inglés— con tecnología digital de diagnóstico en el propio consultorio.</p>
+      <p data-i18n="doctor.bio2">Su prioridad es que cada paciente entienda su tratamiento y se sienta cómodo en cada visita.</p>
+      <div class="doctor-tags">
+        <span class="chip" data-i18n="doctor.tag1">Español &amp; English</span>
+        <span class="chip" data-i18n="doctor.tag2">Rayos X digital</span>
+        <span class="chip" data-i18n="doctor.tag3">PPO &amp; Medicare</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEÑAS ============ -->
+<section id="resenas">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="reviews.eyebrow">Reseñas</div>
+      <h2 data-i18n="reviews.title">Lo que dicen nuestros pacientes</h2>
+    </div>
+    <div class="reviews-box reveal">
+      <div class="reviews-score">
+        <div class="num">4.9</div>
+        <div class="meta">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <p data-i18n="reviews.count">Basado en 97 reseñas verificadas</p>
+          <div class="google-g">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.6H24v9h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.6z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.7-3.9-12.4-9.1H4.3v5.7C7.9 41 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.1c-.4-1.3-.7-2.7-.7-4.1s.2-2.8.7-4.1v-5.7H4.3C2.8 17.1 2 20.5 2 24s.8 6.9 2.3 9.8l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C34.9 4.2 30 2 24 2 15.4 2 7.9 7 4.3 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.4-9.1z"/></svg>
+            <span data-i18n="reviews.google">Reseñas de Google</span>
+          </div>
+        </div>
+      </div>
+      <!-- PRODUCCIÓN: reemplazar por el enlace directo al perfil de Google Business del consultorio -->
+      <a href="https://www.google.com/search?q=Dr+Jauregui+Dental+Care+Miami+reviews" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="reviews.cta">Ver reseñas en Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TURNOS ============ -->
+<section id="turnos" style="background:var(--teal-100);">
+  <div class="container">
+    <div class="appt-wrap reveal">
+      <div class="appt-side">
+        <h2 data-i18n="appt.title">Solicitá tu turno</h2>
+        <p data-i18n="appt.subtitle">Completá el formulario y te contactamos para confirmar el horario. También podés llamarnos o escribirnos directamente.</p>
+        <div class="contact-line">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+1 (305) 269-1781</span>
+        </div>
+        <div class="contact-line">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/></svg>
+          <span>drjaureguidc@yahoo.com</span>
+        </div>
+        <a href="https://wa.me/13052691781?text=Hola%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block" style="margin-top:20px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.14c-.24.68-1.4 1.31-1.93 1.35-.52.05-1 .24-3.4-.71-2.88-1.15-4.72-4.08-4.86-4.27-.14-.19-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.24-.27.53-.33.7-.33.18 0 .35 0 .5.01.16.01.38-.06.6.45.24.56.8 1.95.87 2.09.07.14.12.31.02.5-.1.19-.15.31-.3.48-.14.17-.31.37-.44.5-.15.14-.3.3-.13.58.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.63-.14.26.1 1.64.77 1.92.91.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+          <span data-i18n="appt.whatsapp">Escribinos por WhatsApp</span>
+        </a>
+      </div>
+      <div style="position:relative;">
+        <form class="appt-form" id="apptForm" novalidate>
+          <div class="field">
+            <label for="fname" data-i18n="appt.name">Nombre completo</label>
+            <input type="text" id="fname" name="fname" required data-i18n-placeholder="appt.namePh" placeholder="Ej: María Pérez">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fphone" data-i18n="appt.phone">Teléfono</label>
+              <input type="tel" id="fphone" name="fphone" required placeholder="(305) 555-1234">
+            </div>
+            <div class="field">
+              <label for="fdate" data-i18n="appt.date">Fecha preferida</label>
+              <input type="date" id="fdate" name="fdate" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="freason" data-i18n="appt.reason">Motivo de la consulta</label>
+            <select id="freason" name="freason">
+              <option data-i18n="appt.opt.general">Consulta general</option>
+              <option data-i18n="appt.opt.cleaning">Limpieza dental</option>
+              <option data-i18n="appt.opt.whitening">Blanqueamiento</option>
+              <option data-i18n="appt.opt.extraction">Extracción</option>
+              <option data-i18n="appt.opt.rootcanal">Endodoncia</option>
+              <option data-i18n="appt.opt.implants">Implantes</option>
+              <option data-i18n="appt.opt.crowns">Coronas / Puentes</option>
+              <option data-i18n="appt.opt.dentures">Dentaduras</option>
+              <option data-i18n="appt.opt.emergency">Emergencia dental</option>
+            </select>
+          </div>
+          <div class="form-error" id="formError" data-i18n="appt.error">Por favor completá nombre, teléfono y fecha.</div>
+          <!-- PRODUCCIÓN: reemplazar este formulario por el embed real de NexHealth, LocalMed o Calendly -->
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="appt.submit">Solicitar turno</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="check">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3 data-i18n="appt.successTitle">¡Solicitud enviada!</h3>
+          <p id="successMsg" data-i18n="appt.successMsg">Te contactaremos pronto para confirmar tu turno.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section id="ubicacion">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="map.eyebrow">Ubicación</div>
+      <h2 data-i18n="map.title">Fácil de encontrar en Westchester</h2>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe class="map-frame" src="https://www.google.com/maps?q=5757+SW+8th+St+%23115,+Miami,+FL+33144&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación de Dr. Jauregui Dental Care"></iframe>
+      <div class="map-info">
+        <div class="row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div>
+            <h4 data-i18n="map.addressTitle">Dirección</h4>
+            <p>5757 SW 8th St #115, Miami, FL 33144</p>
+          </div>
+        </div>
+        <div class="row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div>
+            <h4 data-i18n="map.hoursTitle">Horarios</h4>
+            <!-- PRODUCCIÓN: agregar horario real de atención -->
+            <p data-i18n="map.hoursText">Llamanos para conocer disponibilidad y horarios.</p>
+          </div>
+        </div>
+        <div class="row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div>
+            <h4 data-i18n="map.phoneTitle">Teléfono</h4>
+            <p>+1 (305) 269-1781</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=5757+SW+8th+St+%23115,+Miami,+FL+33144" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="map.directions">Cómo llegar</a>
+          <a href="tel:+13052691781" class="btn btn-outline" data-i18n="hero.cta2b">Llamar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final-cta">
+  <div class="container">
+    <h2 data-i18n="finalcta.title">¿Listo para tu próxima visita?</h2>
+    <p data-i18n="finalcta.subtitle">Escribinos, llamanos o agendá en línea — te esperamos en Dr. Jauregui Dental Care.</p>
+    <div class="hero-cta">
+      <a href="#turnos" class="btn btn-primary" data-i18n="hero.cta1">Agendar mi cita</a>
+      <a href="tel:+13052691781" class="btn btn-outline" data-i18n="finalcta.call">305-269-1781</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path fill="#5a9c3a" d="M12 2c-2.1 0-4 1.3-4.6 3.2-.6 1.8-.5 3.4.4 6.4.6 1.9 1.2 4.3 1.7 5.3.4.9 1.5.9 1.9 0 .4-1 .9-2.7 1.1-3.6.2.9.7 2.6 1.1 3.6.4.9 1.5.9 1.9 0 .5-1 1.1-3.4 1.7-5.3.9-3 1-4.6.4-6.4C20 3.3 18.1 2 16 2c-1.2 0-2.1.4-2.9 1-.4.3-.8.3-1.2 0-.8-.6-1.7-1-2.9-1z"/></svg>
+          Dr. Jauregui Dental Care
+        </div>
+        <p data-i18n="footer.tagline">Odontología general y estética en Miami, FL. Atención en español e inglés.</p>
+        <div class="social-row">
+          <!-- Instagram real del consultorio -->
+          <a href="https://instagram.com/dr.guillermojauregui" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <!-- PRODUCCIÓN: reemplazar por la URL real de la página de Facebook "Dr. Jauregui Dental Care Corp" -->
+          <a href="#" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contactTitle">Contacto</h4>
+        <div class="row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <p>5757 SW 8th St #115,<br>Miami, FL 33144</p>
+        </div>
+        <div class="row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+13052691781">+1 (305) 269-1781</a>
+        </div>
+        <div class="row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h20v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/><path d="m22 6-10 7L2 6"/></svg>
+          <a href="mailto:drjaureguidc@yahoo.com">drjaureguidc@yahoo.com</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="footer.linksTitle">Enlaces</h4>
+        <div class="row"><a href="#servicios" data-i18n="nav.servicios">Servicios</a></div>
+        <div class="row"><a href="#doctor" data-i18n="nav.doctor">El Doctor</a></div>
+        <div class="row"><a href="#turnos" data-i18n="nav.agendar">Agendar Cita</a></div>
+        <div class="row"><a href="#ubicacion" data-i18n="nav.ubicacion">Ubicación</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="year"></span> Dr. Jauregui Dental Care Corp. <span data-i18n="footer.rights">Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---------- YEAR ----------
+  document.getElementById('year').textContent = '© ' + new Date().getFullYear();
+
+  // ---------- HEADER SCROLL ----------
+  var header = document.getElementById('site-header');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 30){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  });
+
+  // ---------- MOBILE MENU ----------
+  var hamburger = document.getElementById('hamburgerBtn');
+  var nav = document.getElementById('mainNav');
+  var overlay = document.getElementById('navOverlay');
+  function closeMenu(){
+    nav.classList.remove('open');
+    overlay.classList.remove('open');
+    hamburger.setAttribute('aria-expanded','false');
+  }
+  hamburger.addEventListener('click', function(){
+    var isOpen = nav.classList.toggle('open');
+    overlay.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  overlay.addEventListener('click', closeMenu);
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  // ---------- REVEAL ON SCROLL ----------
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); io.unobserve(entry.target); }
+      });
+    }, {threshold:.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  // ---------- APPOINTMENT FORM (demo, sin backend) ----------
+  var form = document.getElementById('apptForm');
+  var success = document.getElementById('formSuccess');
+  var errorBox = document.getElementById('formError');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fname').value.trim();
+    var phone = document.getElementById('fphone').value.trim();
+    var date = document.getElementById('fdate').value;
+    if(!name || !phone || !date){
+      errorBox.classList.add('show');
+      return;
+    }
+    errorBox.classList.remove('show');
+    var msgTpl = currentLang === 'en'
+      ? 'Thanks, ' + name + '. We will contact you at ' + phone + ' to confirm your appointment.'
+      : '¡Gracias, ' + name + '! Te contactaremos al ' + phone + ' para confirmar tu turno.';
+    document.getElementById('successMsg').textContent = msgTpl;
+    form.style.display = 'none';
+    success.classList.add('show');
+  });
+
+  // ---------- i18n ----------
+  var translations = {
+    "nav.servicios":{es:"Servicios",en:"Services"},
+    "nav.nosotros":{es:"Por qué elegirnos",en:"Why Choose Us"},
+    "nav.instalaciones":{es:"Instalaciones",en:"Our Office"},
+    "nav.doctor":{es:"El Doctor",en:"The Doctor"},
+    "nav.ubicacion":{es:"Ubicación",en:"Location"},
+    "nav.agendar":{es:"Agendar Cita",en:"Book Appointment"},
+    "hero.eyebrow":{es:"Odontología en Westchester, Miami",en:"Dentistry in Westchester, Miami"},
+    "hero.title":{es:'Tu sonrisa merece un consultorio <span class="accent">de confianza</span>',en:'Your smile deserves a dental office <span class="accent">you can trust</span>'},
+    "hero.subtitle":{es:"Atención dental general, estética y de emergencia para toda la familia — en español e inglés — con el Dr. Guillermo Jauregui.",en:"General, cosmetic and emergency dental care for the whole family — in English and Spanish — with Dr. Guillermo Jauregui."},
+    "hero.cta1":{es:"Agendar mi cita",en:"Book My Appointment"},
+    "hero.cta2":{es:"Llamar ahora",en:"Call Now"},
+    "hero.cta2b":{es:"Llamar",en:"Call"},
+    "hero.trust":{es:"4.9 en Google · +97 reseñas de pacientes",en:"4.9 on Google · 97+ patient reviews"},
+    "hero.badge":{es:"Calificación en Google, 97 reseñas",en:"Google rating, 97 reviews"},
+    "offer.text":{es:"Paciente nuevo: examen + rayos X + limpieza regular por $110",en:"New patient special: exam + X-rays + regular cleaning for $110"},
+    "trust.reviews":{es:"Reseñas en Google",en:"Google Reviews"},
+    "trust.langTitle":{es:"Español & English",en:"English & Español"},
+    "trust.langSub":{es:"Atención bilingüe",en:"Bilingual care"},
+    "trust.locTitle":{es:"Miami, FL",en:"Miami, FL"},
+    "trust.locSub":{es:"SW 8th St, Westchester",en:"SW 8th St, Westchester"},
+    "trust.insTitle":{es:"PPO & Medicare",en:"PPO & Medicare"},
+    "trust.insSub":{es:"Financiamiento disponible",en:"Financing available"},
+    "insurance.label":{es:"Seguros aceptados:",en:"Insurance accepted:"},
+    "services.eyebrow":{es:"Servicios",en:"Services"},
+    "services.title":{es:"Todo lo que tu sonrisa necesita, en un solo lugar",en:"Everything your smile needs, in one place"},
+    "services.subtitle":{es:"Odontología general, estética y restaurativa para cada etapa de tu tratamiento.",en:"General, cosmetic and restorative dentistry for every stage of your treatment."},
+    "services.s1.title":{es:"Odontología General y Estética",en:"General & Cosmetic Dentistry"},
+    "services.s1.desc":{es:"Revisiones, resinas y tratamientos para una sonrisa sana y pareja.",en:"Check-ups, fillings and treatments for a healthy, even smile."},
+    "services.s2.title":{es:"Limpiezas Dentales",en:"Dental Cleanings"},
+    "services.s2.desc":{es:"Limpiezas profesionales para prevenir caries y enfermedad de encías.",en:"Professional cleanings to prevent cavities and gum disease."},
+    "services.s3.title":{es:"Blanqueamiento Dental",en:"Teeth Whitening"},
+    "services.s3.desc":{es:"Recuperá el brillo de tu sonrisa con tratamientos seguros y efectivos.",en:"Get your smile's brightness back with safe, effective treatments."},
+    "services.s4.title":{es:"Extracciones",en:"Extractions"},
+    "services.s4.desc":{es:"Procedimientos de extracción realizados con cuidado y sin dolor.",en:"Extraction procedures performed with care and comfort."},
+    "services.s5.title":{es:"Endodoncia (Conductos)",en:"Root Canals"},
+    "services.s5.desc":{es:"Tratamiento de conducto para salvar dientes dañados o infectados.",en:"Root canal treatment to save damaged or infected teeth."},
+    "services.s6.title":{es:"Implantes Dentales",en:"Dental Implants"},
+    "services.s6.desc":{es:"Reemplazá piezas perdidas con resultados naturales y duraderos.",en:"Replace missing teeth with natural, long-lasting results."},
+    "services.s7.title":{es:"Coronas y Puentes",en:"Crowns & Bridges"},
+    "services.s7.desc":{es:"Restauraciones que devuelven forma, función y estética a tu sonrisa.",en:"Restorations that bring back shape, function and beauty."},
+    "services.s8.title":{es:"Dentaduras",en:"Dentures"},
+    "services.s8.desc":{es:"Dentaduras completas y parciales hechas a la medida de tu boca.",en:"Full and partial dentures custom-fitted to your mouth."},
+    "services.s9.title":{es:"Emergencias Dentales",en:"Dental Emergencies"},
+    "services.s9.desc":{es:"Dolor o urgencia dental — te damos prioridad para atenderte rápido.",en:"Dental pain or urgency — we prioritize getting you seen fast."},
+    "why.title":{es:"Cuidado dental pensado para tu tranquilidad",en:"Dental care designed for your peace of mind"},
+    "why.subtitle":{es:"Estas son las razones por las que nuestros pacientes vuelven y nos recomiendan.",en:"Here's why our patients keep coming back and refer their families."},
+    "why.w1.title":{es:"Atención en tu idioma",en:"Care in Your Language"},
+    "why.w1.desc":{es:"Hablamos español e inglés, para que entiendas cada paso de tu tratamiento.",en:"We speak Spanish and English, so you understand every step of your care."},
+    "why.w2.title":{es:"Seguros y financiamiento",en:"Insurance & Financing"},
+    "why.w2.desc":{es:"Aceptamos PPO, Medicare y planes como Aetna, Humana y más, además de CareCredit.",en:"We accept PPO, Medicare and plans like Aetna, Humana and more, plus CareCredit."},
+    "why.w3.title":{es:"Tecnología digital",en:"Digital Technology"},
+    "why.w3.desc":{es:"Rayos X digitales y equipo moderno para diagnósticos más precisos.",en:"Digital X-rays and modern equipment for more precise diagnoses."},
+    "why.w4.title":{es:"Emergencias dentales",en:"Dental Emergencies"},
+    "why.w4.desc":{es:"¿Dolor que no puede esperar? Te damos prioridad para atenderte lo antes posible.",en:"Pain that can't wait? We prioritize getting you in as soon as possible."},
+    "gallery.eyebrow":{es:"Nuestro consultorio",en:"Our Office"},
+    "gallery.title":{es:"Un espacio moderno, limpio y pensado para vos",en:"A modern, clean space designed for you"},
+    "gallery.subtitle":{es:"Así es Dr. Jauregui Dental Care por dentro — fácil de encontrar sobre SW 8th St.",en:"A look inside Dr. Jauregui Dental Care — easy to find on SW 8th St."},
+    "gallery.g1":{es:"Fachada del consultorio",en:"Office Storefront"},
+    "gallery.g2":{es:"Sala de espera",en:"Waiting Room"},
+    "gallery.g3":{es:"Sala de tratamiento",en:"Treatment Room"},
+    "gallery.g4":{es:"Sala de tratamiento",en:"Treatment Room"},
+    "doctor.eyebrow":{es:"Sobre el doctor",en:"About the Doctor"},
+    "doctor.role":{es:"Cirujano Dentista",en:"Dental Surgeon"},
+    "doctor.bio1":{es:"El Dr. Jauregui atiende a la comunidad de Miami con odontología general, estética y restaurativa, combinando un trato cercano —en español e inglés— con tecnología digital de diagnóstico en el propio consultorio.",en:"Dr. Jauregui serves the Miami community with general, cosmetic and restorative dentistry, combining personal care — in English and Spanish — with in-office digital diagnostic technology."},
+    "doctor.bio2":{es:"Su prioridad es que cada paciente entienda su tratamiento y se sienta cómodo en cada visita.",en:"His priority is that every patient understands their treatment and feels comfortable at every visit."},
+    "doctor.tag1":{es:"Español & English",en:"English & Español"},
+    "doctor.tag2":{es:"Rayos X digital",en:"Digital X-Rays"},
+    "doctor.tag3":{es:"PPO & Medicare",en:"PPO & Medicare"},
+    "reviews.eyebrow":{es:"Reseñas",en:"Reviews"},
+    "reviews.title":{es:"Lo que dicen nuestros pacientes",en:"What Our Patients Say"},
+    "reviews.count":{es:"Basado en 97 reseñas verificadas",en:"Based on 97 verified reviews"},
+    "reviews.google":{es:"Reseñas de Google",en:"Google Reviews"},
+    "reviews.cta":{es:"Ver reseñas en Google",en:"See Reviews on Google"},
+    "appt.title":{es:"Solicitá tu turno",en:"Request Your Appointment"},
+    "appt.subtitle":{es:"Completá el formulario y te contactamos para confirmar el horario. También podés llamarnos o escribirnos directamente.",en:"Fill out the form and we'll contact you to confirm the time. You can also call or message us directly."},
+    "appt.whatsapp":{es:"Escribinos por WhatsApp",en:"Message Us on WhatsApp"},
+    "appt.name":{es:"Nombre completo",en:"Full Name"},
+    "appt.namePh":{es:"Ej: María Pérez",en:"e.g. Maria Perez"},
+    "appt.phone":{es:"Teléfono",en:"Phone"},
+    "appt.date":{es:"Fecha preferida",en:"Preferred Date"},
+    "appt.reason":{es:"Motivo de la consulta",en:"Reason for Visit"},
+    "appt.opt.general":{es:"Consulta general",en:"General Consultation"},
+    "appt.opt.cleaning":{es:"Limpieza dental",en:"Dental Cleaning"},
+    "appt.opt.whitening":{es:"Blanqueamiento",en:"Whitening"},
+    "appt.opt.extraction":{es:"Extracción",en:"Extraction"},
+    "appt.opt.rootcanal":{es:"Endodoncia",en:"Root Canal"},
+    "appt.opt.implants":{es:"Implantes",en:"Implants"},
+    "appt.opt.crowns":{es:"Coronas / Puentes",en:"Crowns / Bridges"},
+    "appt.opt.dentures":{es:"Dentaduras",en:"Dentures"},
+    "appt.opt.emergency":{es:"Emergencia dental",en:"Dental Emergency"},
+    "appt.error":{es:"Por favor completá nombre, teléfono y fecha.",en:"Please fill in name, phone and date."},
+    "appt.submit":{es:"Solicitar turno",en:"Request Appointment"},
+    "appt.successTitle":{es:"¡Solicitud enviada!",en:"Request Sent!"},
+    "appt.successMsg":{es:"Te contactaremos pronto para confirmar tu turno.",en:"We'll contact you soon to confirm your appointment."},
+    "map.eyebrow":{es:"Ubicación",en:"Location"},
+    "map.title":{es:"Fácil de encontrar en Westchester",en:"Easy to Find in Westchester"},
+    "map.addressTitle":{es:"Dirección",en:"Address"},
+    "map.hoursTitle":{es:"Horarios",en:"Hours"},
+    "map.hoursText":{es:"Llamanos para conocer disponibilidad y horarios.",en:"Call us to check availability and hours."},
+    "map.phoneTitle":{es:"Teléfono",en:"Phone"},
+    "map.directions":{es:"Cómo llegar",en:"Get Directions"},
+    "finalcta.title":{es:"¿Listo para tu próxima visita?",en:"Ready for Your Next Visit?"},
+    "finalcta.subtitle":{es:"Escribinos, llamanos o agendá en línea — te esperamos en Dr. Jauregui Dental Care.",en:"Message us, call us, or book online — we're ready to welcome you at Dr. Jauregui Dental Care."},
+    "finalcta.call":{es:"305-269-1781",en:"305-269-1781"},
+    "footer.tagline":{es:"Odontología general y estética en Miami, FL. Atención en español e inglés.",en:"General & cosmetic dentistry in Miami, FL. Care in English and Spanish."},
+    "footer.contactTitle":{es:"Contacto",en:"Contact"},
+    "footer.linksTitle":{es:"Enlaces",en:"Links"},
+    "footer.rights":{es:"Todos los derechos reservados.",en:"All rights reserved."}
+  };
+
+  var currentLang = 'es';
+  var langToggleBtns = document.querySelectorAll('.lang-toggle');
+  function toggleLang(){
+    currentLang = currentLang === 'es' ? 'en' : 'es';
+    document.documentElement.lang = currentLang;
+    langToggleBtns.forEach(function(b){ b.textContent = currentLang === 'es' ? 'EN' : 'ES'; });
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if(translations[key]){
+        el.innerHTML = translations[key][currentLang];
+      }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-placeholder');
+      if(translations[key]){ el.setAttribute('placeholder', translations[key][currentLang]); }
+    });
+  }
+  langToggleBtns.forEach(function(btn){ btn.addEventListener('click', toggleLang); });
+})();
+</script>
+</body>
+</html>
